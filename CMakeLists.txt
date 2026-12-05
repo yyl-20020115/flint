@@ -107,10 +107,12 @@ else()
 endif()
 
 # Find dependencies
-set(GMP_MIN_VERSION 6.2.1)
+#set(GMP_MIN_VERSION 6.2.1)
+set(GMP_MIN_VERSION 6.1.2)
 find_package(gmp ${GMP_MIN_VERSION} REQUIRED)
 
-set(MPFR_MIN_VERSION 4.1.0)
+#set(MPFR_MIN_VERSION 4.1.0)
+set(MPFR_MIN_VERSION 4.0.2)
 find_package(mpfr ${MPFR_MIN_VERSION} REQUIRED)
 
 if (WITH_NTL)
@@ -131,7 +133,7 @@ if(MSVC)
     # Prefer vcpkg's pthreads
     find_package(PThreads4W)
     if(PThreads4W_FOUND)
-        set(PThreads_LIBRARIES PThreads4W::PThreads4W)
+    	set(PThreads_LIBRARIES Threads::Static)
         set(PThreads_INCLUDE_DIRS ${PThreads4W_INCLUDE_DIRS})
     else()
         find_package(PThreads REQUIRED)
@@ -674,3 +676,5 @@ if(BUILD_DOCS)
         COMMAND ${Python3_EXECUTABLE} -m fdoc --flint "${CMAKE_CURRENT_SOURCE_DIR}" latex --pdf --out "${CMAKE_CURRENT_BINARY_DIR}/doc/latex"
         WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/doc")
 endif()
+
+add_subdirectory(examples)

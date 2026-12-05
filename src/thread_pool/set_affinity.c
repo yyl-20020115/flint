@@ -11,7 +11,9 @@
 
 #define _GNU_SOURCE
 #define ulong ulongxx /* fixup for Cygwin */
+#ifndef _WIN32
 #include <sched.h>
+#endif
 #undef ulong
 
 #include "thread_pool.h"
