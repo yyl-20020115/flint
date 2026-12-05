@@ -1,11 +1,17 @@
 /* This file is public domain. Author: Fredrik Johansson. */
-
+#ifdef _WIN32
+#include <profiler.h>
+#include <calcium.h>
+#include <ca.h>
+#include <ca_ext.h>
+#include <ca_field.h>
+#else
 #include <flint/profiler.h>
 #include <flint/calcium.h>
 #include <flint/ca.h>
 #include <flint/ca_ext.h>
 #include <flint/ca_field.h>
-
+#endif
 #define START(expr) flint_printf(">>> "); flint_printf(expr)
 #define OUT \
     flint_printf("\n"); \

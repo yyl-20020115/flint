@@ -2,9 +2,15 @@
 
 #include <string.h>
 #include <stdlib.h>
+#ifdef _WIN32
+#include <profiler.h>
+#include <acb.h>
+#include <acb_dirichlet.h>
+#else
 #include <flint/profiler.h>
 #include <flint/acb.h>
 #include <flint/acb_dirichlet.h>
+#endif
 
 int main(int argc, char *argv[])
 {

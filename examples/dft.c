@@ -2,11 +2,17 @@
 
 #include <stdlib.h>
 #include <string.h>
+#ifdef _WIN32
+#include <profiler.h>
+#include <calcium.h>
+#include <ca.h>
+#include <ca_vec.h>
+#else
 #include <flint/profiler.h>
 #include <flint/calcium.h>
 #include <flint/ca.h>
 #include <flint/ca_vec.h>
-
+#endif
 void
 benchmark_DFT(slong N, int input, int verbose, slong qqbar_limit, slong gb, ca_ctx_t ctx)
 {

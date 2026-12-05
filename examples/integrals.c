@@ -10,6 +10,15 @@
 #include <string.h>
 #include <stdlib.h>
 #include <math.h>
+#ifdef _WIN32
+#include <profiler.h>
+#include <arb_hypgeom.h>
+#include <acb.h>
+#include <acb_hypgeom.h>
+#include <acb_dirichlet.h>
+#include <acb_modular.h>
+#include <acb_calc.h>
+#else
 #include <flint/profiler.h>
 #include <flint/arb_hypgeom.h>
 #include <flint/acb.h>
@@ -17,6 +26,7 @@
 #include <flint/acb_dirichlet.h>
 #include <flint/acb_modular.h>
 #include <flint/acb_calc.h>
+#endif
 
 /* ------------------------------------------------------------------------- */
 /*  Example integrands                                                       */

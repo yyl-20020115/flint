@@ -2,10 +2,17 @@
 
 #include <string.h>
 #include <stdlib.h>
+#ifdef _WIN32
+#include <fmpq.h>
+#include <arb.h>
+#include <bernoulli.h>
+#include <profiler.h>
+#else
 #include <flint/fmpq.h>
 #include <flint/arb.h>
 #include <flint/bernoulli.h>
 #include <flint/profiler.h>
+#endif
 
 int main(int argc, char *argv[])
 {

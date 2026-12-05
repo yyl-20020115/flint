@@ -3,9 +3,15 @@
 #include <string.h>
 #include <stdlib.h>
 #include <math.h>
+#ifdef _WIN32
+#include <profiler.h>
+#include <acb.h>
+#include <acb_dirichlet.h>
+#else
 #include <flint/profiler.h>
 #include <flint/acb.h>
 #include <flint/acb_dirichlet.h>
+#endif
 
 static int usage(char *argv[])
 {

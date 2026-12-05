@@ -14,12 +14,30 @@
 */
 
 #include <stdlib.h>
+#ifdef _WIN32
+#include <flint.h>
+#else
 #include <flint/flint.h>
+#endif
 
 #if FLINT_HAVE_FFT_SMALL
 
 #include <stdio.h>
 #include <string.h>
+#ifdef _WIN32
+#include <ulong_extras.h>
+#include <nmod_vec.h>
+#include <nmod_poly.h>
+#include <nmod_mat.h>
+#include <fft_small.h>
+#include <fmpz.h>
+#include <arith.h>
+#include <fmpz_poly.h>
+#include <fmpq_poly.h>
+#include <fmpz_mat.h>
+#include <dirichlet.h>
+#include <profiler.h>
+#else
 #include <flint/ulong_extras.h>
 #include <flint/nmod_vec.h>
 #include <flint/nmod_poly.h>
@@ -32,7 +50,7 @@
 #include <flint/fmpz_mat.h>
 #include <flint/dirichlet.h>
 #include <flint/profiler.h>
-
+#endif
 /*
  Fast computation of modular forms coefficients via
  representation as products of Eisenstein series.

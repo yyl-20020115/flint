@@ -1,5 +1,14 @@
 /* This file is public domain. Author: Fredrik Johansson. */
-
+#ifdef _WIN32
+#include <profiler.h>
+#include <fmpq.h>
+#include <arb.h>
+#include <arb_hypgeom.h>
+#include <acb.h>
+#include <acb_modular.h>
+#include <partitions.h>
+#include <bernoulli.h>
+#else
 #include <flint/profiler.h>
 #include <flint/fmpq.h>
 #include <flint/arb.h>
@@ -8,6 +17,8 @@
 #include <flint/acb_modular.h>
 #include <flint/partitions.h>
 #include <flint/bernoulli.h>
+#endif
+
 
 #define TIMEIT_ONCE_STOP_VALUES(tcpu, twall) \
         } while (0); \

@@ -15,9 +15,11 @@
 
 #include <stdlib.h>
 #include <stdio.h>
-
+#ifdef _WIN32
+#include <fmpq_poly.h>
+#else
 #include <flint/fmpq_poly.h>
-
+#endif
 int main(int argc, char* argv[])
 {
     char *str, *strf, *strg;

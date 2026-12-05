@@ -2,10 +2,15 @@
 
 #include <string.h>
 #include <stdlib.h>
+#ifdef _WIN32
+#include <profiler.h>
+#include <arb.h>
+#include <acb_dirichlet.h>
+#else
 #include <flint/profiler.h>
 #include <flint/arb.h>
 #include <flint/acb_dirichlet.h>
-
+#endif
 void print_zeros(arb_srcptr p, const fmpz_t n, slong len, slong digits)
 {
     slong i;

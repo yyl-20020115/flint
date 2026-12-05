@@ -15,8 +15,11 @@
 
 #include <stdlib.h>
 #include <stdio.h>
-
+#ifdef _WIN32
+#include <qadic.h>
+#else
 #include <flint/qadic.h>
+#endif
 
 int main(void)
 {

@@ -2,10 +2,20 @@
 
 #include <string.h>
 #include <stdlib.h>
+#ifdef _WIN32
+
+#include <arb_mat.h>
+#include <acb.h>
+#include <acb_mat.h>
+#include <profiler.h>
+#else
+
 #include <flint/arb_mat.h>
 #include <flint/acb.h>
 #include <flint/acb_mat.h>
 #include <flint/profiler.h>
+#endif
+
 
 int main(int argc, char *argv[])
 {

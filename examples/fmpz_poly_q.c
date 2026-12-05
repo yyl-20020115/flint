@@ -16,11 +16,17 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <gmp.h>
-
+#ifdef _WIN32
+#include <flint.h>
+#include <fmpz.h>
+#include <fmpz_poly.h>
+#include <fmpz_poly_q.h>
+#else
 #include <flint/flint.h>
 #include <flint/fmpz.h>
 #include <flint/fmpz_poly.h>
 #include <flint/fmpz_poly_q.h>
+#endif
 
 int main(int argc, char* argv[])
 {

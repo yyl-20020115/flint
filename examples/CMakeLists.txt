@@ -1,3 +1,8 @@
+include_directories(    
+    "${CMAKE_CURRENT_SOURCE_DIR}/../include;${CMAKE_CURRENT_SOURCE_DIR}/../src;${CMAKE_CURRENT_BINARY_DIR};${CMAKE_CURRENT_BINARY_DIR}/src>"
+    "$<INSTALL_INTERFACE:include/flint>"
+    ${PThreads_INCLUDE_DIRS})
+
 add_executable(AKS AKS.c)
 target_link_libraries(AKS flint)
 add_executable(bernoulli bernoulli.c)

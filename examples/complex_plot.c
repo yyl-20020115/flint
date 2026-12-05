@@ -3,6 +3,16 @@
 #include <string.h>
 #include <stdlib.h>
 #include <math.h>
+#ifdef _WIN32
+#include <acb.h>
+#include <acb_hypgeom.h>
+#include <acb_modular.h>
+#include <acb_elliptic.h>
+#include <acb_mat.h>
+#include <acb_theta.h>
+#include <profiler.h>
+#include <thread_support.h>
+#else
 #include <flint/acb.h>
 #include <flint/acb_hypgeom.h>
 #include <flint/acb_modular.h>
@@ -11,7 +21,7 @@
 #include <flint/acb_theta.h>
 #include <flint/profiler.h>
 #include <flint/thread_support.h>
-
+#endif
 /* some useful color operations */
 #define CLAMP(y) FLINT_MAX(0.0, FLINT_MIN((y), 1.0))
 #define BLEND(x,y) (0.5*(x) + 0.5*(y))

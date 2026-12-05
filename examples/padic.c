@@ -16,9 +16,13 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <gmp.h>
-
+#ifdef _WIN32
+#include <flint.h>
+#include <padic.h>
+#else
 #include <flint/flint.h>
 #include <flint/padic.h>
+#endif
 
 int main(void)
 {

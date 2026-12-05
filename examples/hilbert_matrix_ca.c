@@ -2,6 +2,17 @@
 
 #include <stdlib.h>
 #include <string.h>
+#ifdef _WIN32
+
+#include <profiler.h>
+#include <fmpq_mat.h>
+#include <calcium.h>
+#include <ca.h>
+#include <ca_vec.h>
+#include <ca_mat.h>
+#include <qqbar.h>
+#else
+
 #include <flint/profiler.h>
 #include <flint/fmpq_mat.h>
 #include <flint/calcium.h>
@@ -9,6 +20,8 @@
 #include <flint/ca_vec.h>
 #include <flint/ca_mat.h>
 #include <flint/qqbar.h>
+#endif
+
 
 int main(int argc, char *argv[])
 {

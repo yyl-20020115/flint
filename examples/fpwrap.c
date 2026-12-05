@@ -1,7 +1,10 @@
 /* This file is public domain. Author: Fredrik Johansson. */
 
+#ifdef _WIN32
+#include <arb_fpwrap.h>
+#else
 #include <flint/arb_fpwrap.h>
-
+#endif
 int main(void)
 {
     double x, y;

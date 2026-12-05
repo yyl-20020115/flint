@@ -12,8 +12,13 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <limits.h>
+#ifdef _WIN32
+#include <flint.h>
+#include <ulong_extras.h>
+#else
 #include <flint/flint.h>
 #include <flint/ulong_extras.h>
+#endif
 
 int main(int argc, char* argv[])
 {

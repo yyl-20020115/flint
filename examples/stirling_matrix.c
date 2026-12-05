@@ -16,10 +16,17 @@
 
 #include <stdlib.h>
 #include <stdio.h>
+#ifdef _WIN32
+#include <flint.h>
+#include <fmpz.h>
+#include <fmpz_mat.h>
+#include <arith.h>
+#else
 #include <flint/flint.h>
 #include <flint/fmpz.h>
 #include <flint/fmpz_mat.h>
 #include <flint/arith.h>
+#endif
 
 int main(int argc, char* argv[])
 {

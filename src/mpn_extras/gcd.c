@@ -25,7 +25,94 @@ _rshift_norm(mp_ptr up, mp_size_t * un, mp_srcptr xp, mp_size_t xn, unsigned int
         flint_mpn_copyi(up, xp, xn);
     *un = xn;
 }
+#define MP_LIMB_T_MAX      (~ (mp_limb_t) 0)
 
+/* Must cast ULONG_MAX etc to unsigned long etc, since they might not be
+   unsigned on a K&R compiler.  In particular the HP-UX 10 bundled K&R cc
+   treats the plain decimal values in <limits.h> as signed.  */
+#define ULONG_HIGHBIT      (ULONG_MAX ^ ((unsigned long) ULONG_MAX >> 1))
+#define UINT_HIGHBIT       (UINT_MAX ^ ((unsigned) UINT_MAX >> 1))
+#define USHRT_HIGHBIT      (USHRT_MAX ^ ((unsigned short) USHRT_MAX >> 1))
+#define GMP_LIMB_HIGHBIT  (MP_LIMB_T_MAX ^ (MP_LIMB_T_MAX >> 1))
+
+/* Swap macros. */
+#define gmp_clz(count, x) do {						\
+    mp_limb_t __clz_x = (x);						\
+    unsigned __clz_c = 0;						\
+    int LOCAL_SHIFT_BITS = 8;						\
+    if (GMP_LIMB_BITS > LOCAL_SHIFT_BITS)				\
+      for (;								\
+	   (__clz_x & ((mp_limb_t) 0xff << (GMP_LIMB_BITS - 8))) == 0;	\
+	   __clz_c += 8)						\
+	{ __clz_x <<= LOCAL_SHIFT_BITS;	}				\
+    for (; (__clz_x & GMP_LIMB_HIGHBIT) == 0; __clz_c++)		\
+      __clz_x <<= 1;							\
+    (count) = __clz_c;							\
+  } while (0)
+
+#define MP_LIMB_T_SWAP(x, y)						\
+  do {									\
+    mp_limb_t __mp_limb_t_swap__tmp = (x);				\
+    (x) = (y);								\
+    (y) = __mp_limb_t_swap__tmp;					\
+  } while (0)
+#define MP_SIZE_T_SWAP(x, y)						\
+  do {									\
+    mp_size_t __mp_size_t_swap__tmp = (x);				\
+    (x) = (y);								\
+    (y) = __mp_size_t_swap__tmp;					\
+  } while (0)
+
+#define gmp_ctz(count, x) do {						\
+    mp_limb_t __ctz_x = (x);						\
+    unsigned __ctz_c = 0;						\
+    gmp_clz (__ctz_c, __ctz_x & - __ctz_x);				\
+    (count) = GMP_LIMB_BITS - 1 - __ctz_c;				\
+  } while (0)
+
+/* GCD */
+mp_limb_t
+mpn_gcd_11(mp_limb_t u, mp_limb_t v)
+{
+    unsigned shift;
+
+    //assert((u | v) > 0);
+
+    if (u == 0)
+        return v;
+    else if (v == 0)
+        return u;
+
+    gmp_ctz(shift, u | v);
+
+    u >>= shift;
+    v >>= shift;
+
+    if ((u & 1) == 0)
+        MP_LIMB_T_SWAP(u, v);
+
+    while ((v & 1) == 0)
+        v >>= 1;
+
+    while (u != v)
+    {
+        if (u > v)
+        {
+            u -= v;
+            do
+                u >>= 1;
+            while ((u & 1) == 0);
+        }
+        else
+        {
+            v -= u;
+            do
+                v >>= 1;
+            while ((v & 1) == 0);
+        }
+    }
+    return u << shift;
+}
 mp_size_t
 flint_mpn_gcd(mp_ptr gp, mp_srcptr ap, mp_size_t an, mp_srcptr bp, mp_size_t bn)
 {

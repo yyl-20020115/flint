@@ -2,8 +2,13 @@
 
 #include <string.h>
 #include <stdlib.h>
+#ifdef _WIN32
+#include <arb.h>
+#include <profiler.h>
+#else
 #include <flint/arb.h>
 #include <flint/profiler.h>
+#endif
 
 /* There are two versions of the Brent-Salamin AGM iteration, producing
    lower and upper bounds for pi:

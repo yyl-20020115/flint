@@ -1,8 +1,13 @@
 /* This file is public domain. Author: Fredrik Johansson. */
 
 #include <stdlib.h>
+#ifdef _WIN32
+#include <arb.h>
+#include <profiler.h>
+#else
 #include <flint/arb.h>
 #include <flint/profiler.h>
+#endif
 
 int main(int argc, char *argv[])
 {

@@ -2,10 +2,17 @@
 
 #include <string.h>
 #include <stdlib.h>
+#ifdef _WIN32
+#include <arb.h>
+#include <acb.h>
+#include <arb_poly.h>
+#include <profiler.h>
+#else
 #include <flint/arb.h>
 #include <flint/acb.h>
 #include <flint/arb_poly.h>
 #include <flint/profiler.h>
+#endif
 
 void
 keiper_li_series(arb_ptr z, slong len, slong prec)

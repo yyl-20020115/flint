@@ -1,9 +1,14 @@
 /* This file is public domain. Author: Fredrik Johansson. */
 
 #include <stdlib.h>
+#ifdef _WIN32
+#include <profiler.h>
+#include <ca.h>
+#else
 #include <flint/profiler.h>
 #include <flint/ca.h>
 
+#endif
 int main(int argc, char *argv[])
 {
     ca_ctx_t ctx;

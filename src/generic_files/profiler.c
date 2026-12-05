@@ -203,4 +203,6 @@ void fprint_memory_usage(FILE * fs)
 }
 
 void print_memory_usage(void) { fprint_memory_usage(stdout); }
+#else
+void print_memory_usage(void) { /*DO NOTHING*/ }
 #endif /* FLINT_HAVE_getrusage */

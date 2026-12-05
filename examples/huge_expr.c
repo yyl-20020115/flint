@@ -9,10 +9,19 @@ This file is public domain. Author: Fredrik Johansson.
 */
 
 #include <string.h>
+#ifdef _WIN32
+#include <profiler.h>
+#include <calcium.h>
+#include <ca.h>
+#include <gr.h>
+#else
 #include <flint/profiler.h>
 #include <flint/calcium.h>
 #include <flint/ca.h>
 #include <flint/gr.h>
+#endif
+
+
 
 #if defined(__GNUC__)
 #pragma GCC diagnostic push

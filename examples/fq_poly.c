@@ -16,9 +16,15 @@
 
 #include <time.h>
 #include <stdlib.h>
+#ifdef _WIN32
+#include <fmpz.h>
+#include <fq.h>
+#include <fq_poly.h>
+#else
 #include <flint/fmpz.h>
 #include <flint/fq.h>
 #include <flint/fq_poly.h>
+#endif
 
 int main(void)
 {

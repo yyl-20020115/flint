@@ -2,10 +2,17 @@
 
 #include <string.h>
 #include <stdlib.h>
+#ifdef _WIN32
+#include <arb.h>
+#include <acb_modular.h>
+#include <fmpz_poly.h>
+#include <profiler.h>
+#else
 #include <flint/arb.h>
 #include <flint/acb_modular.h>
 #include <flint/fmpz_poly.h>
 #include <flint/profiler.h>
+#endif
 
 int main(int argc, char *argv[])
 {

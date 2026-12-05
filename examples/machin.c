@@ -5,14 +5,22 @@
    logarithms, and then the sets tabulated in FLINT itself, which are
    used for the precomputations behind the elementary functions.
    Usage: machin [maxn]   (default 8; the tabulated sets go to 48) */
-
-#include <flint/profiler.h>
 #include <stdlib.h>
+#ifdef _WIN32
+#include <profiler.h>
+#include <ca.h>
+#include <ca_vec.h>
+#include <fmpz.h>
+#include <ulong_extras.h>
+#include <mp_real.h>
+#else
+#include <flint/profiler.h>
 #include <flint/ca.h>
 #include <flint/ca_vec.h>
 #include <flint/fmpz.h>
 #include <flint/ulong_extras.h>
 #include <flint/mp_real.h>
+#endif
 
 void
 simple_ca_atan_p_q(ca_t res, ulong p, ulong q, ca_ctx_t ctx)

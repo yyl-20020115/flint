@@ -28,6 +28,17 @@
 #include <string.h>
 #include <stdlib.h>
 #include <gmp.h>
+#ifdef _WIN32
+#include <flint.h>
+#include <thread_support.h>
+#include <ulong_extras.h>
+#include <fmpz.h>
+#include <arb.h>
+#include <arith.h>
+#include <partitions.h>
+#include <gr.h>
+#include <profiler.h>
+#else
 #include <flint/flint.h>
 #include <flint/thread_support.h>
 #include <flint/ulong_extras.h>
@@ -37,6 +48,7 @@
 #include <flint/partitions.h>
 #include <flint/gr.h>
 #include <flint/profiler.h>
+#endif
 
 /* ---- the legacy arb implementation ------------------------------------ */
 

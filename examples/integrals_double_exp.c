@@ -11,15 +11,26 @@
 
 #include <string.h>
 #include <stdlib.h>
-#include <unistd.h>
 #include <math.h>
-
+#ifdef _WIN32
+#include <profiler.h>
+#include <arb_hypgeom.h>
+#include <acb_hypgeom.h>
+#include <acb_dirichlet.h>
+#include <acb_modular.h>
+#include <arb_calc.h>
+#include <getopt.h>
+#else
+#include <unistd.h>
 #include <flint/profiler.h>
 #include <flint/arb_hypgeom.h>
 #include <flint/acb_hypgeom.h>
 #include <flint/acb_dirichlet.h>
 #include <flint/acb_modular.h>
 #include <flint/arb_calc.h>
+#endif
+
+
 
 enum QUAD_RULE
 {

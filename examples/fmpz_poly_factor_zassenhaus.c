@@ -15,12 +15,19 @@
 */
 
 #include <stdio.h>
-
+#ifdef _WIN32
+#include <flint.h>
+#include <fmpz_poly.h>
+#include <fmpz_poly_factor.h>
+#include <nmod_poly.h>
+#include <ulong_extras.h>
+#else
 #include <flint/flint.h>
 #include <flint/fmpz_poly.h>
 #include <flint/fmpz_poly_factor.h>
 #include <flint/nmod_poly.h>
 #include <flint/ulong_extras.h>
+#endif
 
 int main(void)
 {

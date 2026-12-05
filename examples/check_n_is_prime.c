@@ -16,10 +16,15 @@
 */
 
 #include <stdio.h>
+#ifdef _WIN32
+#include "flint.h"
+#include "ulong_extras.h"
+#include "profiler.h"
+#else
 #include "flint/flint.h"
 #include "flint/ulong_extras.h"
 #include "flint/profiler.h"
-
+#endif
 int main(int argc, char ** argv)
 {
     if (argc < 2)

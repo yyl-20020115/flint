@@ -2,12 +2,21 @@
 
 #include <string.h>
 #include <stdlib.h>
+#ifdef _WIN32
+#include <profiler.h>
+#include <arb_poly.h>
+#include <arb_calc.h>
+#include <acb.h>
+#include <acb_hypgeom.h>
+#include <acb_dirichlet.h>
+#else
 #include <flint/profiler.h>
 #include <flint/arb_poly.h>
 #include <flint/arb_calc.h>
 #include <flint/acb.h>
 #include <flint/acb_hypgeom.h>
 #include <flint/acb_dirichlet.h>
+#endif
 
 slong eval_count = 0;
 

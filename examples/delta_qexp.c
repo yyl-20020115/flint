@@ -17,11 +17,15 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <gmp.h>
-
+#ifdef _WIN32
+#include <flint.h>
+#include <fmpz.h>
+#include <arith.h>
+#else
 #include <flint/flint.h>
 #include <flint/fmpz.h>
 #include <flint/arith.h>
-
+#endif
 int main(int argc, char* argv[])
 {
     fmpz_t c, n;

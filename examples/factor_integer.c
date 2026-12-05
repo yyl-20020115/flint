@@ -13,13 +13,21 @@
 #include <string.h>
 #include <stdlib.h>
 #include <gmp.h>
+#ifdef _WIN32
+#include <flint.h>
+#include <fmpz.h>
+#include <fmpz_factor.h>
+#include <gr.h>
+#include <profiler.h>
+#include <ecpp.h>
+#else
 #include <flint/flint.h>
 #include <flint/fmpz.h>
 #include <flint/fmpz_factor.h>
 #include <flint/gr.h>
 #include <flint/profiler.h>
 #include <flint/ecpp.h>
-
+#endif
 int
 main(int argc, char * argv[])
 {

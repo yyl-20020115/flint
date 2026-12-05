@@ -35,11 +35,19 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
+#ifdef _WIN32
+#include <flint.h>
+#include <fmpz.h>
+#include <fmpz_mpoly.h>
+#include <fmpz_mod_mpoly.h>
+#include <profiler.h>
+#else
 #include <flint/flint.h>
 #include <flint/fmpz.h>
 #include <flint/fmpz_mpoly.h>
 #include <flint/fmpz_mod_mpoly.h>
 #include <flint/profiler.h>
+#endif
 
 /* Default prime used when running all built-in examples over Z/pZ. */
 #define DEFAULT_PRIME 10007
